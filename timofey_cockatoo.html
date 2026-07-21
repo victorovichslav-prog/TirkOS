@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тимофей и Белый Какаду</title>
+    <style>
+        :root {
+            --primary-white: #f8f9fa;
+            --soft-cream: #fffdf5;
+            --bird-grey: #e9ecef;
+            --accent-yellow: #ffe066;
+            --text-dark: #2d3436;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Анимация перьев на фоне */
+        .feather-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #636e72;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cockatoo-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent-yellow);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2d3436;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .gallery-item span {
+            z-index: 2;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent-yellow), transparent);
+            opacity: 0.2;
+        }
+
+        .facts-list {
+            list-style: none;
+        }
+
+        .facts-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--bird-grey);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .facts-list li:last-child {
+            border-bottom: none;
+        }
+
+        .fact-icon {
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            color: #636e72;
+            margin-top: 3rem;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+
+        .heart {
+            color: #ff7675;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="feather-bg"></div>
+
+    <header>
+        <span class="cockatoo-icon">🦜</span>
+        <h1>Тимофей & Какаду</h1>
+        <p class="subtitle">Посвящается самому большому любителю белых какаду</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>👑 Король Птиц</h2>
+            <p>Белый какаду — это не просто птица, это харизматичный лидер с невероятным интеллектом. Тимофей знает толк в лучших пернатых друзьях!</p>
+            <p>Эти потрясающие создания известны своим снежно-белым оперением и ярким хохолком, который поднимается, когда они возбуждены или радостны.</p>
+        </section>
+
+        <section class="card">
+            <h2>✨ Почему именно они?</h2>
+            <ul class="facts-list">
+                <li>
+                    <span class="fact-icon">🧠</span>
+                    <div>
+                        <strong>Невероятный ум</strong>
+                        <p>Какаду могут решать сложные логические задачи и открывать замки.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="fact-icon">🎭</span>
+                    <div>
+                        <strong>Актёрский талант</strong>
+                        <p>Они обожают танцевать под музыку и изображать разные звуки.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="fact-icon">❤️</span>
+                    <div>
+                        <strong>Преданность</strong>
+                        <p>Какаду создают крепкие связи и очень ласковы со своими друзьями.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>🖼️ Галерея Величия</h2>
+            <p>Виртуальная коллекция для истинного ценителя:</p>
+            <div class="gallery">
+                <div class="gallery-item"><span>🦜</span></div>
+                <div class="gallery-item"><span>☁️</span></div>
+                <div class="gallery-item"><span>👑</span></div>
+                <div class="gallery-item"><span>🎵</span></div>
+            </div>
+        </section>
+
+        <section class="card" style="text-align: center;">
+            <h2>🚀 Мечта Тимофея</h2>
+            <p>Пусть однажды настоящий белый какаду сядет на плечо Тимофея и расскажет ему самую смешную историю в мире!</p>
+            <button onclick="alert('Какаду говорит: "Привет, Тимофей! Ты лучший!" 🦜')" style="
+                background: var(--accent-yellow);
+                border: none;
+                padding: 15px 30px;
+                font-size: 1.2rem;
+                border-radius: 50px;
+                cursor: pointer;
+                font-weight: bold;
+                color: var(--text-dark);
+                box-shadow: 0 5px 15px rgba(255, 224, 102, 0.4);
+                transition: all 0.3s;
+            " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                Получить приветствие
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Сделано с любовью для Тимофея <span class="heart">❤️</span></p>
+        <p>© 2023 Клуб Любителей Белых Какаду</p>
+    </footer>
+
+</body>
+</html>
